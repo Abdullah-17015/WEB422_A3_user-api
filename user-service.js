@@ -17,18 +17,22 @@ let userSchema = new mongoose.Schema({
 // CONNECT TO MONGODB
 // ------------------------------
 module.exports.connect = function (connectionString) {
-    return new Promise((resolve, reject) => {
-        mongoose.connect(connectionString)
-            .then(() => {
-                console.log("DB ready");
-                User = mongoose.model("users", userSchema);
-                resolve();
-            })
-            .catch(err => {
-                reject("Unable to connect to MongoDB: " + err);
-            });
-    });
+
+    mongoose.connect(connectionString)
+        .then(() => {
+            console.log("DB ready");
+        })
+        .catch(err => {
+            console.log("Unable to connect to MongoDB: " + err);
+        });
+
+
+    User = mongoose.model("users", userSchema);
+
+
+    return Promise.resolve();
 };
+
 
 // ------------------------------
 // REGISTER USER
