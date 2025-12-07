@@ -97,6 +97,8 @@ app.delete("/api/user/favourites/:id", auth, async (req, res) => {
 // ------------------------------
 // CONNECT + START SERVER
 // ------------------------------
+console.log(process.env.MONGO_URL);
+
 userService.connect(process.env.MONGO_URL)
     .then(() => {
         const port = process.env.PORT || 8080;
